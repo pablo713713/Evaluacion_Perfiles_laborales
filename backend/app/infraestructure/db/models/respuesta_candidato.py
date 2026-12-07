@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, Text, DateTime, Boolean, ForeignKey, func
+from sqlalchemy import Column, Integer, Text, DateTime, Boolean, ForeignKey, func, String
 from sqlalchemy.orm import relationship
 from app.infraestructure.db.database import Base
  
@@ -12,6 +12,7 @@ class RespuestaCandicato(Base):
     tiempo_demorado = Column(Integer, nullable=True)
     conteo_palabras = Column(Integer, default=0)
     es_valida       = Column(Boolean, default=True)
+    modalidad       = Column(String(10), nullable=False, server_default="texto")  # 'texto' | 'voz' | 'mixta'
     evaluacion      = relationship("Evaluacion", back_populates="respuestas")
     nodo            = relationship("NodoPregunta", back_populates="respuestas")
     rastros         = relationship("RastroAuditoriaNLP", back_populates="respuesta", cascade="all, delete-orphan")
